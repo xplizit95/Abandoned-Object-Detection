@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Abandoned Object Detection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            background: #111827;
+            border-bottom: 1px solid #374151;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .header p {
+            color: #9ca3af;
+            font-size: 17px;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step {
+            background: #111827;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .step-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .step p {
+            color: #d1d5db;
+        }
+
+        .upload-box {
+            text-align: center;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+            padding: 12px;
+            background: #111827;
+            color: white;
+            border-radius: 8px;
+        }
+
+        button {
+            display: block;
+            margin: auto;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .status-box {
+            background: #111827;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .status-box .icon {
+            font-size: 30px;
+        }
+
+        .status-box h3 {
+            margin: 10px 0 5px;
+        }
+
+        .status-box p {
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px;
+        }
+
+        @media (max-width: 700px) {
+
+            .architecture {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .status {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="header">
+
+        <h1>
+            Abandoned Object Detection
+        </h1>
+
+        <p>
+            YOLO-Based Intelligent Surveillance System
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- PROJECT DESCRIPTION -->
+
+        <div class="card">
+
+            <h2>
+                Project Overview
+            </h2>
+
+            <p>
+                This system detects potentially abandoned objects
+                in surveillance videos using computer vision,
+                object detection and object tracking.
+            </p>
+
+            <p>
+                The system monitors object movement and identifies
+                objects that remain stationary after the associated
+                person moves away.
+            </p>
+
+        </div>
+
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <div class="card">
+
+            <h2>
+                Detection Pipeline
+            </h2>
+
+            <div class="architecture">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <h3>
+                        Video Input
+                    </h3>
+
+                    <p>
+                        CCTV / surveillance video
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <h3>
+                        YOLO Detection
+                    </h3>
+
+                    <p>
+                        Detect persons and objects
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <h3>
+                        Tracking
+                    </h3>
+
+                    <p>
+                        Monitor object movement
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">
+                        4
+                    </div>
+
+                    <h3>
+                        Alert
+                    </h3>
+
+                    <p>
+                        Identify abandoned objects
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UPLOAD -->
+
+        <div class="card upload-box">
+
+            <h2>
+                Start Detection
+            </h2>
+
+            <p>
+                Upload a surveillance video to begin analysis.
+            </p>
+
+
+            <form
+                action="/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="video"
+                    accept="video/*"
+                    required
+                >
+
+                <button type="submit">
+                    START DETECTION
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="card">
+
+            <h2>
+                System Components
+            </h2>
+
+            <div class="status">
+
+
+                <div class="status-box">
+
+                    <div class="icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        YOLO
+                    </h3>
+
+                    <p>
+                        Object Detection
+                    </p>
+
+                </div>
+
+
+                <div class="status-box">
+
+                    <div class="icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        ByteTrack
+                    </h3>
+
+                    <p>
+                        Object Tracking
+                    </p>
+
+                </div>
+
+
+                <div class="status-box">
+
+                    <div class="icon">
+                        🚨
+                    </div>
+
+                    <h3>
+                        Alert System
+                    </h3>
+
+                    <p>
+                        Abandoned Object Detection
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer">
+
+        Machine Learning Project |
+        Abandoned Object Detection
+
+    </div>
+
+
+</body>
+
+</html>
